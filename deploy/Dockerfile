@@ -16,7 +16,7 @@ RUN scripts/third-party-notices.sh /failover-agent /THIRD_PARTY_NOTICES.md
 # binaries), without buildx: the image is ~100 MB instead of ~256.
 FROM docker:cli AS docker
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache btrfs-progs coreutils iputils-arping iputils-ping openssh-client tzdata ca-certificates
 COPY --from=docker /usr/local/bin/docker /usr/local/bin/docker
 COPY --from=docker /usr/local/libexec/docker/cli-plugins/docker-compose /usr/local/libexec/docker/cli-plugins/docker-compose
